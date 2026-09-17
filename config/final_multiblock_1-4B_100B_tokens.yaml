@@ -1,6 +1,6 @@
 # --- Config references (both required) --------------------------------------------------------------------------
 dataset_config: config/datasets/final_100B_tokens.yaml               # sources, stages, budgets, weights, tokenizer
-model_architecture_config: config/model_architecture/final_1-4B.yaml   # RecurrentConfig: sizes, depth, recurrence
+model_architecture_config: config/model_architecture/final_multiblock_1-4B.yaml   # RecurrentConfig: sizes, depth, recurrence
 
 # --- Data -------------------------------------------------------------------------------------------------------
 dataset_dir: dataset                 # root of the prepared data (sources/, processed/, tokenizers/)
@@ -67,7 +67,7 @@ eval_iters: 64                       # validation batches per evaluated depth
 validation_batch_size: 4             # rows per validation forward (validation batches are padded rows, not packs)
 validation_padding_multiple: 128     # pad validation batches to a multiple of this many tokens (null: the longest row)
 partial_depth_eval: [1, 2, 4, 8, 16] # extra recurrence depths evaluated at validation (plus the mean recurrence)
-save_step_interval: 64               # write a checkpoint every this many steps (plus before every stage transition)
+save_step_interval: 1024             # write a checkpoint every this many steps (plus before every stage transition)
 save_last_step: true                 # write a checkpoint at the end of training
 logger_project: recurtrain-baseline  # wandb project
 wandb_offline: true                  # wandb offline mode (files under {out_dir}/{run_name}/wandb, sync later)
@@ -87,9 +87,9 @@ sample_use_cache: true               # fixed per-token/core latents and per-recu
 sample_temperature: 0.0              # 0: greedy decoding
 sample_recurrences: [[1, 1, 1], [2, 2, 2], [4, 4, 4], [8, 8, 8]]               # recurrent steps per block per sampling pass, e.g. [[4, 4, 4], [12, 12, 12]]; empty: the mean recurrence once
 benchmark_step_interval: 0           # run the benchmarks every this many steps (0: never)
-benchmark_at_training_progress: []   # ... and at these percentages of the run, like sample_at_training_progress
+benchmark_at_training_progress: [100]   # ... and at these percentages of the run, like sample_at_training_progress
 benchmark_tasks: [arc_challenge, hellaswag, mmlu, winogrande]   # lm-eval task names (the thesis benchmarks)
 benchmark_limit: null                # examples per task (null: all); a few hundred keeps in-training runs short
 benchmark_num_fewshot: -1         # examples in the context of every task (-1: each task's own default, e.g. 5 for gsm8k)
 benchmark_batch_size: 8              # sequences per lm-eval forward
-benchmark_recurrences: []            # like sample_recurrences, for the benchmarks
+benchmark_recurrences: [[1, 1, 1], [2, 2, 2], [4, 4, 4], [8, 8, 8]]            # like sample_recurrences, for the benchmarks
