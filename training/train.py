@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Command line of a training run, the mirror of `data_preparation/prepare.py`.
 

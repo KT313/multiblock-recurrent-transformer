@@ -1,4 +1,4 @@
-# (c) 2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Optimizer lifecycle helpers; the disabled path does not import PyTorch ZRO."""
 
 from typing import TYPE_CHECKING

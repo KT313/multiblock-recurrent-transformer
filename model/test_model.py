@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for `model.model.RecurrentGPT`: gradient flow through every layer, step handling, the recurrence
 sampler, loss masking, gradient checkpointing and the seeded golden forward (numerics regression guard).
@@ -335,7 +335,7 @@ def test_prelude_layers_chain(tiny_model: RecurrentGPT) -> None:
 
 def test_forward_matches_hand_composed_pipeline(tiny_model: RecurrentGPT) -> None:
     """
-    Spell out the architecture (CLAUDE.md "RecurrentGPT forward") with explicit steps and check the logits: scaled
+    Spell out the architecture (see model/model.py) with explicit steps and check the logits: scaled
     embedding -> chained prelude -> per block: iterate (norm, random latent, n + k iterations) then residual onto the
     block input, which becomes the next block's input -> coda -> ln_final -> tied head -> fp32 logits.
     """

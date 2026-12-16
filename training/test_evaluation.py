@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for `training.evaluation`: the per-depth validation loss (batch-major, averaged over the batches actually
 delivered), the empty-loader error and the evaluation-step rule.

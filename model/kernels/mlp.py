@@ -1,4 +1,4 @@
-# (c) 2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Complete biasless SwiGLU MLP with explicit backward activation recomputation.
 
 Projection GEMMs use torch.mm/cuBLAS; custom Triton kernels preserve each bf16

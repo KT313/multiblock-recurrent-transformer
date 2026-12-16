@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Bounded CPU comparison of the selected HF adapter and actual training formatter."""
 from typing import Any
 from tokenization.chat import ASSISTANT, BOS, EOS, USER, VOCAB_SIZE

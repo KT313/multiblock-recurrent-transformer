@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the scripted demo: on a StringIO console, and end to end in a pseudo-terminal (python -m
 training.ui.dashboard), where the screen afterwards must show only the kept lines and the final summary.

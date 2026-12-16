@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for data_preparation.lib.sources: loaders honour offset/count/order against stubbed `datasets`, local
 files, synthetic determinism, every converter/filter on hand-written rows, and that every name used by the shipped

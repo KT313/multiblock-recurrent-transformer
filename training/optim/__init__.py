@@ -1,4 +1,4 @@
-# Ported from seal-rg/recurrent-pretraining (Apache-2.0), commit 3055b7f; modified by Tobias Kerner 2025-2026.
+# Ported from seal-rg/recurrent-pretraining (Apache-2.0), commit 3055b7f; modified 2025-2026.
 """
 The optimizer of the thesis runs, ELLISAdam (a port of the upstream implementation with its four options:
 `update_clipping`, `atan_adam`, `running_init`, `decouple_wd`), its memory-saving twin ELLISAdam8bit, plus the

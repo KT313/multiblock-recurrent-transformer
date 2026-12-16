@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for data_preparation.lib.build.assessment: every verdict of `assess_processed_folder` on a scratch
 layout, the crash-leftover (M1) case that is resumable instead of broken, and the manifest-only mode the planner

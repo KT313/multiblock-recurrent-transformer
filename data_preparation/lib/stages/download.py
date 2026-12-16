@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 The download step (sources/<source>/raw/) and the tokenizer step, plus the token counter and manifest helpers
 that stages/build.py shares.

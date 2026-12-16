@@ -1,4 +1,4 @@
-# Ported from seal-rg/recurrent-pretraining (Apache-2.0), commit 3055b7f; modified by Tobias Kerner 2025-2026.
+# Ported from seal-rg/recurrent-pretraining (Apache-2.0), commit 3055b7f; modified 2025-2026.
 """
 Logging of a training run: the wandb wrapper (`Logger`, offline by default), the gradient / parameter metric
 helpers, and `RunLogger`: every console line, timer and counter of a run, driving the terminal dashboard and

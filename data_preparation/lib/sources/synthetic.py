@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Synthetic data for the tiny run and the tests: a hand-written WordLevel tokenizer (<pad>, <bos>, <eos>,
 tok_0..tok_255) and deterministic random-word rows (`synthetic_row(kind, seed, index)`), reproducible per row.

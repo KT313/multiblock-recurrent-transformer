@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for data_preparation.prepare: command registration and flags, exit codes (`status`, interrupt, unconfirmed
 raw deletion, failures), `describe` output, `prepare` options, tiny end to end.

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Opt-in fatal policy for launcher-owned workers; library calls keep normal unwinding."""
 
 import os

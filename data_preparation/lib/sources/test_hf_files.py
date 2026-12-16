@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the hf_files / github_code loaders (sources/hub_files.py): Hub access is stubbed with local
 temp files and a download counter; offset/count/order across file boundaries, file skipping via the persisted index,

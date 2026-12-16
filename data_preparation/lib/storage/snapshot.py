@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Small immutable build descriptors, validated using manifests and new-profile tokenizer contracts.
 
 IDs attest managed publication, not file contents. Manual edits retaining manifests are outside this

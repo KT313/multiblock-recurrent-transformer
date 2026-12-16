@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 When the sample generations and the benchmarks run: every `interval` steps and after the steps that correspond to
 listed training-progress percentages, both resolved to step numbers once the total step count is known.

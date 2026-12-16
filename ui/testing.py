@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Helpers of the dashboard tests, shared by data_preparation/lib/ui and training/ui: a hand-advanced clock,
 a StringIO console that behaves like a terminal, its output with and without control codes, and :class:`Screen`, the VT emulator that

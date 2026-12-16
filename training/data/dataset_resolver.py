@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Turn a run's `dataset_config` into what the training loop consumes: one verified (or auto-prepared) data
 directory per TRAIN SOURCE with its row range, the per-stage validation entries and weights, the tokenizer path

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Parquet shard files: the data-NNNNN.parquet naming, listing, atomic publishing and the incremental writer.
 """

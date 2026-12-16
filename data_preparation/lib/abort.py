@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Cooperative cancellation of a build: stages take a should_stop callable and call :func:`check_stop` between
 shards, never inside one. A stop request (another item failed, or Ctrl-C) ends the stage within one shard with

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 One optimizer step of the training loop: the micro-batch stream, the scheduled learning rate and
 `run_one_optimizer_step`, coordinating autocast / backward / clipping through `training.steps` helpers.

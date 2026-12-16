@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Overwrite live terminal frames without an intermediate erase, inside synchronized output."""
 
 from __future__ import annotations

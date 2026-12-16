@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Planner: what a dataset config needs on disk versus what the manifests say is there, counted in tokens.
 

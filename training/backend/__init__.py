@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Backend registry: `single_device` (one GPU or the CPU) and `ddp` (one process per GPU under torchrun); the run
 config's `backend` key picks one (`training.run.create_backend`).

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Precision selection must not change ambient-context or parameter-storage semantics."""
 import pytest
 import torch

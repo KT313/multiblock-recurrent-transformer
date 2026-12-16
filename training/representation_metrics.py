@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Bounded post-update representation/state diagnostics; definitions in docs/representation_metrics.md.
 
 No hooks on compiled training graphs, backward, head projection, or data-loader reads. A rank-zero probe uses

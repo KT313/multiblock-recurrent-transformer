@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Parity of sequence packing against padding on the tiny model: four documents, once as a padded 4-row batch, once
 packed into a single row (document mask, per-document positions), must give the same loss and the same gradient

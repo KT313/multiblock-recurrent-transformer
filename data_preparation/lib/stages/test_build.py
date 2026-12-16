@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for data_preparation.lib.stages.build: the per-shard resumable build of pretrain sources (length filter,
 dedup, quality, decontamination, token clamp, fuzzy dedup), the all-at-once shuffled build of instruct sources

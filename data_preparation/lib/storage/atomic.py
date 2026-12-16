@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 The write-a-sibling-then-rename helper every published file goes through: :func:`write_atomically`.
 

@@ -1,4 +1,4 @@
-# (c) 2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Opt-in validation and real two-rank, CPU-only optimizer compatibility."""
 
 import os

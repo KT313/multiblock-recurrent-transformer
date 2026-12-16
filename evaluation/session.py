@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """One operation's precision, RNG, recurrence and model-mode lifetime."""
 
 import os

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for `RawFolder`: the token cap and its fallback, the read-only queries over a raw manifest, the append
 bookkeeping (offset and reject counters per shard), exhaustion (also by a `check_limit` that later grows) and the

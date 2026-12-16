@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Inference semantics: real nonzero fixed latents, distinct recurrence K/V and an unchanged legacy path."""
 
 from typing import Any

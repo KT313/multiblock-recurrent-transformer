@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the console capture both live dashboards install: the line sink (splitting, the re-entrancy guard that
 breaks the logging recursion, `fileno`), the dashboard log handler (formatting, keeping, `handleError`), attaching a

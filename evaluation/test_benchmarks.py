@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests of the lm-eval integration with a stubbed `lm_eval`; scoring a task needs the `eval` extra and network, but
 the encoding of a context is checked through the real `HFLM` where the extra is installed.
@@ -351,3 +351,117 @@ def test_dependency_metadata_does_not_import_optional_packages(monkeypatch: pyte
     assert dependencies["triton"] == {"version": None, "status": "not_loaded"}
     assert dependencies["lm_eval"] == {"version": None, "status": "not_loaded"}
     assert "triton" not in sys.modules and "lm_eval" not in sys.modules
+
+
+def write_selection(path: Path, samples: Any) -> Path:
+    path.write_text(json.dumps({"criterion": {"flag_share": 0.5}, "samples": samples}), encoding="utf-8")
+    return path
+
+
+def test_sample_selection_rejects_malformed_lists(tmp_path: Path) -> None:
+    from evaluation.benchmark_helpers import load_benchmark_samples
+
+    selection = load_benchmark_samples(write_selection(tmp_path / "ok.json", {"mmlu_anatomy": [3, 0], "gsm8k": [1]}))
+    assert selection.indices == {"mmlu_anatomy": [0, 3], "gsm8k": [1]} and len(selection.digest) == 64
+    assert selection.record()["counts"] == {"gsm8k": 1, "mmlu_anatomy": 2}
+    malformed: list[dict[str, Any]] = [{}, {"gsm8k": []}, {"gsm8k": [1, 1]}, {"gsm8k": [-1]}, {"gsm8k": ["1"]}]
+    for bad in malformed:
+        with pytest.raises(ValueError):
+            load_benchmark_samples(write_selection(tmp_path / "bad.json", bad))
+
+
+def test_sample_selection_must_cover_every_leaf_task(tmp_path: Path) -> None:
+    """
+    A leaf task missing from the file would silently run in full, an index past its end would fail late: both stop
+    the run before the model loads.
+    """
+
+    from evaluation.benchmark_helpers import check_samples_cover, load_benchmark_samples
+
+    selection = load_benchmark_samples(write_selection(tmp_path / "s.json", {"anli_r1": [0, 5], "other": [0]}))
+    check_samples_cover(selection, {"anli_r1": 10})  # tasks of the file outside the run are fine
+    with pytest.raises(ValueError, match=r"does not list \['anli_r2'\]"):
+        check_samples_cover(selection, {"anli_r1": 10, "anli_r2": 10})
+    with pytest.raises(ValueError, match="lists anli_r1 documents \\[5\\] but the task has 5"):
+        check_samples_cover(selection, {"anli_r1": 5})
+
+
+def test_sample_selection_reaches_the_harness_and_the_record(tmp_path: Path) -> None:
+    from evaluation.benchmark_helpers import load_benchmark_samples, run_benchmark_harness, save_benchmark_results
+
+    selection = load_benchmark_samples(write_selection(tmp_path / "s.json", {"arc_easy": [0, 2]}))
+    calls: dict[str, Any] = {}
+
+    def simple_evaluate(**kwargs: Any) -> dict[str, Any]:
+        calls.update(kwargs)
+        return {"results": RESULTS}
+
+    harness = types.SimpleNamespace(simple_evaluate=simple_evaluate)
+    run_benchmark_harness(harness, object(), ["arc_easy"], None, -1, samples=selection)
+    assert calls["samples"] == {"arc_easy": [0, 2]}
+    calls.clear()
+    run_benchmark_harness(harness, object(), ["arc_easy"], None, -1)
+    assert "samples" not in calls  # no selection: lm-eval's own default, every example
+    with pytest.raises(ValueError, match="cannot be combined"):
+        run_benchmark_harness(harness, object(), ["arc_easy"], 10, -1, samples=selection)
+
+    path = tmp_path / "result.json"
+    save_benchmark_results(
+        path, step=1, tasks=["arc_easy"], num_fewshot=-1, limit=None, seed=0, recurrences=[None], metrics={},
+        raw_results={}, versions={}, n_shot={}, execution_settings={}, custom_kernels=False, execution_policy=None,
+        samples=selection,
+    )
+    record = json.loads(path.read_text(encoding="utf-8"))["samples"]
+    assert record["counts"] == {"arc_easy": 2} and record["digest"] == selection.digest
+
+
+def test_sample_logs_reach_the_harness_and_the_files(tmp_path: Path) -> None:
+    from evaluation.benchmark_helpers import (
+        collect_sample_records, get_sample_log_path, run_benchmark_harness, save_benchmark_results, save_benchmark_sample_logs,
+    )
+
+    def log_example(doc_id: int, filter_name: str, exact_match: float) -> dict[str, Any]:
+        return {"doc_id": doc_id, "doc": {"question": "long text"}, "target": "4", "arguments": [("long prompt", {})],
+                "resps": [["#### 4"]], "filtered_resps": ["4"], "filter": filter_name, "metrics": ["exact_match"],
+                "doc_hash": "d", "prompt_hash": "p", "target_hash": "t", "exact_match": exact_match}
+
+    logged = {"gsm8k": [log_example(0, "strict-match", 1.0), log_example(1, "strict-match", 0.0),
+                        log_example(0, "flexible-extract", 1.0), log_example(1, "flexible-extract", 1.0)]}
+    requested_log_samples: list[bool] = []
+
+    def simple_evaluate(**kwargs: Any) -> dict[str, Any]:
+        requested_log_samples.append(kwargs["log_samples"])
+        return {"results": RESULTS, **({"samples": logged} if kwargs["log_samples"] else {})}
+
+    harness = types.SimpleNamespace(simple_evaluate=simple_evaluate)
+    assert "samples" not in run_benchmark_harness(harness, object(), ["gsm8k"], None, -1)  # off by default
+    results = run_benchmark_harness(harness, object(), ["gsm8k"], None, -1, log_samples=True)
+    assert requested_log_samples == [False, True]
+    # a harness that returns no logs although they were requested is an error, not an empty file
+    with pytest.raises(ValueError, match="no per-example logs"):
+        run_benchmark_harness(types.SimpleNamespace(simple_evaluate=lambda **kwargs: {"results": RESULTS}), object(),
+                              ["gsm8k"], None, -1, log_samples=True)
+
+    sample_records = collect_sample_records(results)
+    assert [(record["doc_id"], record["filter"], record["metrics"]) for record in sample_records] == [
+        (0, "strict-match", {"exact_match": 1.0}), (1, "strict-match", {"exact_match": 0.0}),
+        (0, "flexible-extract", {"exact_match": 1.0}), (1, "flexible-extract", {"exact_match": 1.0})]
+    assert sample_records[0] == {
+        "task": "gsm8k", "doc_id": 0, "filter": "strict-match", "metrics": {"exact_match": 1.0}, "target": "4",
+        "responses": [["#### 4"]], "filtered_responses": ["4"], "doc_hash": "d", "prompt_hash": "p", "target_hash": "t"}
+    assert collect_sample_records({"results": RESULTS}) == []  # the document and the prompt text are never kept
+
+    result_path = tmp_path / "step-00000001.json"
+    sample_logs = save_benchmark_sample_logs(result_path, {"8-8-8": sample_records, "8": sample_records[:2]})
+    assert sample_logs == {"8-8-8": "step-00000001-samples-8-8-8.jsonl", "8": "step-00000001-samples-8.jsonl"}
+    assert get_sample_log_path(result_path, "8").name == sample_logs["8"]
+    written = [json.loads(line) for line in (tmp_path / sample_logs["8-8-8"]).read_text(encoding="utf-8").splitlines()]
+    assert written == sample_records and len((tmp_path / sample_logs["8"]).read_text().splitlines()) == 2
+    assert not list(tmp_path.glob("step-*.json"))  # the logs do not look like a result file
+
+    save_benchmark_results(
+        result_path, step=1, tasks=["gsm8k"], num_fewshot=-1, limit=None, seed=0, recurrences=[[8, 8, 8], [8]], metrics={},
+        raw_results={}, versions={}, n_shot={}, execution_settings={}, custom_kernels=False, execution_policy=None,
+        sample_logs=sample_logs,
+    )
+    assert json.loads(result_path.read_text(encoding="utf-8"))["sample_logs"] == sample_logs

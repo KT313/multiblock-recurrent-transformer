@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Helpers of the training dashboard tests: a step dict, the box characters that must not
 survive a run, and the two dashboards opened in one call (constructor arguments plus `logger` / `log_file` of

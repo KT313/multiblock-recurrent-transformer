@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Rank-zero dataset ownership and explicit coordinated entry/completion boundaries (no torch imports).
 
 Success exits synchronize only after each caller has closed its readers. Exceptional exits do not add a blind

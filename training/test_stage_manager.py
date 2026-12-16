@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the stage manager: hand-computed boundaries, world-size independence, validation, stage info inside
 transitions, the stage the run is entering, the interpolated per-step data weights and stage-end checkpoint steps.

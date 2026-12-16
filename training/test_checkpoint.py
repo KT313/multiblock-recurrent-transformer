@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the checkpoint schema (`CheckpointMetadata`), naming/search, the save decision, save→load→forward
 bit-identity and optimizer state.

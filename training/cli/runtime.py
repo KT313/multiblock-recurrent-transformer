@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Launch policy, failure reporting, and result handling for the training CLI."""
 
 from __future__ import annotations

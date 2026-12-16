@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 The live training dashboard: one transient rich.live.Live layout (header, stage bars, metrics, validation,
 events, log panel, footer) with the terminal captured around it (:mod:`training.ui.capture`). The module docstring

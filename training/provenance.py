@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Immutable configuration sidecars and append-only records of accepted resume setup.
 
 Publication belongs under the training run lock, on rank zero after all setup checks. A resume record means

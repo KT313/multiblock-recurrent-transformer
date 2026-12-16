@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the disabled logger (no-ops), the stubbed wandb path (quiet settings included), the gradient/parameter
 metric helpers and `RunLogger` (the header records via `caplog` on `training.logger`, the dashboard calls on a

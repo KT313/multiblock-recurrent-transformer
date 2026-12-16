@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Sequence packing: documents laid end to end into one row of a fixed length, never split, each with its own
 attention mask block and its own RoPE positions.

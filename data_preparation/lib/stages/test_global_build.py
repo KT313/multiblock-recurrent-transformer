@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the threads of the dataset-wide admission pass (data_preparation.lib.stages.global_build): the reader that
 decodes candidate batches ahead and the writer that commits behind, and what happens when either fails or the pass
