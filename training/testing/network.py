@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Network helpers for the tests that open a process group (`training/backend/test_ddp.py`, `training/test_distributed.py`).
 """

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the public API of the training dashboard: the scripted 30-step run the way train() / RunLogger
 drive it, with everything that could print around the display firing, and the log file both dashboards write.

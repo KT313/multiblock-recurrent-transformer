@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the planner: `rows_needed` by hand (tokens at a rate, the split, validation-only sources), the download
 plan (clamped, zero when exhausted or served, stale or unreadable raw rejected, topped up when the build drops more

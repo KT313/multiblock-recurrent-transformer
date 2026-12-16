@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the logging handler, the run's log-file handlers, and the terminal capture around the live display.
 """

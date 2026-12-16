@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for data_preparation.lib.build.repair: every raw / processed branch on a scratch layout, the single
 confirmation for all queued raw deletions, the non-interactive and declined aborts, and the read-only dry run.

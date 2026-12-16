@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests of the wrapper, the inference isolation, the prompts and the sample generations (tiny model, CPU).
 """

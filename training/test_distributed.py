@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Two-rank runs of the tiny config through a real torchrun launch on the CPU (gloo): the multi-rank loop end to end.
 

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Terminal dashboard for one training run: stage bars, the latest metrics, validation losses, events and a log panel
 in one live layout, and nothing else on the terminal while it is up. `training.logger.open_dashboard` opens it; the

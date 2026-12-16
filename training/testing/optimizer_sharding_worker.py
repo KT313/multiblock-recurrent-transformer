@@ -1,4 +1,4 @@
-# (c) 2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Bounded two-rank CPU parity checks; invoked by test_optimizer_sharding, never on import."""
 
 import copy

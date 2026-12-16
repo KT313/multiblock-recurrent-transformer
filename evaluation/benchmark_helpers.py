@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Validation, harness setup and result serialization for benchmark evaluation.
 
 A sample selection (`BenchmarkSamples`, read by `load_benchmark_samples`) restricts a run to listed examples per

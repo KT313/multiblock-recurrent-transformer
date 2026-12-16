@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the settings schema: YAML loading (`config/tiny.yaml`, the complete `config/crow_300m_final.yaml`), CLI
 overrides, validation, derived values.

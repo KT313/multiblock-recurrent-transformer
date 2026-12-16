@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests of the lm-eval integration with a stubbed `lm_eval`; scoring a task needs the `eval` extra and network, but
 the encoding of a context is checked through the real `HFLM` where the extra is installed.

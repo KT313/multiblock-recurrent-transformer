@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Larger bounded CE chunks with vendor FP32 GEMM accumulation for dW."""
 from __future__ import annotations
 

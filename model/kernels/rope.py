@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Fresh Q/K/V storage and direct packed projection gradients.
 
 Rotation and deterministic bias reduction preserve the native rounding boundaries.

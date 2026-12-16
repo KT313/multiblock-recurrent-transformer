@@ -1,4 +1,4 @@
-// (c) 2025-2026 Tobias Kerner. Apache-2.0.
+// Licensed under the Apache License 2.0.
 // Experimental adapter only: all encoding, normalization, offsets and parallelism use tokenizers.
 use pyo3::exceptions::PyValueError;
 use pyo3::prelude::*;

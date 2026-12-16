@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the shared live display: the log panel and kept lines, the plain stream while disabled, the prompt
 suspension, and the one-row text.

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Validate and describe the members of a shared GitHub download pass."""
 
 from data_preparation.lib.dataset_config import DatasetConfig

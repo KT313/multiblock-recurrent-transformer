@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for one optimizer step (`training.step`): the progress counter, the micro-batch stream, the LR, the
 accumulation arithmetic, the skipped first update, the non-finite checks, and the dataset-independent numerics

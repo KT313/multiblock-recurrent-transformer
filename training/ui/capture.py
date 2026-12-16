@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Everything that could print around the training display, routed into it: :class:`TerminalCapture` (the
 root-logger handler, the detached third-party console handlers, the warnings.showwarning hook, the stdout /

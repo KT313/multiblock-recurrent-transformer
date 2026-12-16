@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Global RNG restoration and parity with the historical all-device seed paths."""
 
 import importlib

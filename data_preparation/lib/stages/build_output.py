@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Restore, stage, and publish the processed output of a source-local build."""
 from __future__ import annotations
 

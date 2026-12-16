@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Real local scoring/generation through the shared session and HFLM's inner precision context."""
 import importlib
 import os

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for `model.hf.modeling`: recurrence-step parsing, config conversion and the trust_remote_code export round trip.
 """

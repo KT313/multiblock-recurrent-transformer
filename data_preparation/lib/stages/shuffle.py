@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Seeded global row shuffle backed by a disposable disk index, not an in-memory row list."""
 
 from __future__ import annotations

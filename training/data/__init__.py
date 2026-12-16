@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Training data pipeline: parquet streaming, on-the-fly tokenization, collation, the per-source train loaders and
 the per-stage validation loaders.

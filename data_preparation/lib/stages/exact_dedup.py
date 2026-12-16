@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 The exact-dedup key of a document and the "seen" set of one build as a Bloom filter under a fixed memory budget.
 

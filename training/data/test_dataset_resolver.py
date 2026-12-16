@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the dataset resolver: golden comparison against the pre-dataset-config run config of the thesis run
 (now with the validation-split row ranges), the split arithmetic and its disjointness on the tiny dataset, the

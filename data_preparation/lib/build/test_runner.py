@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for `prepare` / `status`: tiny end to end and idempotent, the download + build rounds, step and source
 filters, builds overlapping the downloads (a source built as soon as its own download finished, never before),

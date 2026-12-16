@@ -1,4 +1,4 @@
-# (c) 2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """PyTorch ZeRO-1 with validated restore and no redundant outer moment buffers.
 
 Imported only when sharding is requested. PyTorch owns assignment, communication and global state indexing.

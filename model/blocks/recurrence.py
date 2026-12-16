@@ -1,4 +1,4 @@
-# Ported from seal-rg/recurrent-pretraining (Apache-2.0), commit 3055b7f; modified by Tobias Kerner 2025-2026.
+# Ported from seal-rg/recurrent-pretraining (Apache-2.0), commit 3055b7f; modified 2025-2026.
 # Copyright Lightning AI. Licensed under the Apache License 2.0, see LICENSE file.
 """
 How a core block is iterated: the `(n no-grad, k backprop)` depth sampler, the random latent state, one recurrence

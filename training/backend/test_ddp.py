@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the DDP backend on a ONE-rank gloo process group in this process: construction from the torchrun
 environment, the wrapper layering, the collectives at world size 1, the main-only checkpoint write, and the golden

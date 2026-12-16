@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for `write_atomically`: the rename on success, the cleanup on failure, files and directories, the fsyncs
 that make both durable.

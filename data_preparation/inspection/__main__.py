@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Retain raw, prepared, and packed samples: python -m data_preparation.inspection --dataset_config FILE -n 10."""
 from __future__ import annotations
 

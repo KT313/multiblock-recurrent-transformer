@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Names shared by the dashboard modules: the env vars, the logger hierarchy, the log file, the enabling rules.
 """

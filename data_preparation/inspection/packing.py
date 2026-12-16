@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Use the production collation, packing pool, and stage sampler on a small finite fixture."""
 from __future__ import annotations
 

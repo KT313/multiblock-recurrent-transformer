@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Fixed loader batching and file-descriptor limits, independent of run settings."""
 
 # The worker batch of the unpadded train loaders: rows tokenized per worker batch and worker batches kept ready ahead

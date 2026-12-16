@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Compare original/candidate preparation on bounded JSONL input in fresh offline processes.
 
 Example: uv run --no-sync python -m tools.data_preparation.benchmark_download

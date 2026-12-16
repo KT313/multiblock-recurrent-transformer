@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Keep structured chat provenance through lm-eval's string-only request interface."""
 from __future__ import annotations
 

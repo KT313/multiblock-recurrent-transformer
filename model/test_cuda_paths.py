@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 The packed path on CUDA: the FlexAttention kernel under a `BlockMask`, that mask through the non-reentrant
 checkpoint (both modes, eager and compiled), and the compiled forward over it. `training/data/test_packing_parity.py` runs on the CPU, where

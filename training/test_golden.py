@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the golden-run helpers (`training.testing.golden`): the tiny-yaml writer, the comparison and the
 single-thread / deterministic block. The golden run itself is `test_run.py::test_golden_tiny_run`.

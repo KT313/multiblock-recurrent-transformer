@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 The tokenizer processes (tokenizer_pool.py) and the token worker's pipeline over them (download_workers.py): the
 same rows, counts, shard boundaries and progress as the in-process path, whatever order the batches finish in.

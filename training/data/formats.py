@@ -1,4 +1,4 @@
-# Ported from seal-rg/recurrent-pretraining (Apache-2.0), commit 3055b7f; modified by Tobias Kerner 2025-2026.
+# Ported from seal-rg/recurrent-pretraining (Apache-2.0), commit 3055b7f; modified 2025-2026.
 """
 Row -> (input_ids, labels) formatting functions, selected by data_signature["format_fn"].
 

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 The pipeline steps: download / download_github_code_group (stages/download.py, with the tokenizer
 step, the raw-manifest state helpers and the shared manifest helpers), build_source (stages/build.py, both

@@ -1,4 +1,4 @@
-# Ported from seal-rg/recurrent-pretraining (Apache-2.0), commit 3055b7f; modified by Tobias Kerner 2025-2026.
+# Ported from seal-rg/recurrent-pretraining (Apache-2.0), commit 3055b7f; modified 2025-2026.
 """
 Dataloader construction: one train loader per SOURCE for the whole run (unpadded worker batches the stream packs)
 and one validation loader per stage (padded batches), `build_run_dataloaders`.

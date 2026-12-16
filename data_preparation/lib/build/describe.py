@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 prepare.py describe: render a dataset config as a Markdown document (docs/data_mixture.md is generated
 with it, so the dataset documentation cannot drift from config/datasets/crow_300m_final.yaml).

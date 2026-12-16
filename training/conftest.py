@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Shared fixtures of the training tests: the console fallback of the dashboard, and the fp32 reference run of
 `test_run.py`, built once per session.

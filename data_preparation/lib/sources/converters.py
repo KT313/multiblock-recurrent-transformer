@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Row converters and filters: `get_converter(source)` maps a raw row to the standard shape (pretrain `{"text"}`,
 instruct `{"instruction", "input", "output"}`), `get_filter(name)` a row predicate (`sharegpt_quality`),

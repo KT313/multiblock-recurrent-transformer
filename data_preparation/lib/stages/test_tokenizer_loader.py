@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 `SavedTokenizer` against transformers' loader, for every tokenizer a shipped dataset config names: the download's
 counts and offsets and the training ids must not move by one token when the loader does (the stored counts and

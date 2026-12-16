@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Pure row-level helpers of the preparation pipeline (no I/O, no config): length filtering, quality heuristics,
 benchmark-contamination n-grams, instruct-row inversions and field checks. The stage functions in stages/*.py

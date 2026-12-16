@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 When a live display opens: its environment variable is not set to a disabling value, its stream is a
 terminal, and rich agrees it can draw on it (TTY_COMPATIBLE, FORCE_COLOR, a dumb TERM). The rule lives here;

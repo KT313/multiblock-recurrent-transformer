@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Global RNG ownership for evaluation on CPU and a single model CUDA device.
 
 Private generators (loader workers, few-shot samplers, cached latents) keep their own lifetimes. Native

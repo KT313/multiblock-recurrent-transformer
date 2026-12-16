@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for `model.blocks.recurrence`: step canonicalisation and broadcasting, the latent state init, the
 poisson-lognormal-filling depth sampler and the (no-grad, backprop) iteration loop.

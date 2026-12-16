@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Dataset-scoped final output from reusable, source-local processed candidates.
 
 The source manifest is the atomic commit record: output shards are published first,

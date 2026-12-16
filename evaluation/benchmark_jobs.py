@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """World-size-independent benchmark jobs; positions identify occurrences, not text."""
 from copy import deepcopy
 from dataclasses import dataclass

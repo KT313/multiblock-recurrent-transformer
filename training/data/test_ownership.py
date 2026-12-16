@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Bounded CPU/gloo evidence for entry refusal and the all-reader completion boundary."""
 
 from datetime import timedelta

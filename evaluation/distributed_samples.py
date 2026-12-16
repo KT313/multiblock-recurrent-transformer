@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Generate fixed sample batches across resident replicas, then publish in input order."""
 from collections.abc import Sequence
 from dataclasses import dataclass

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Read-only word-sequence overlap between benchmark evaluation docs and the rows a checkpoint was trained on.
 
     uv run --frozen --no-sync python evaluation/contamination_check.py --config config/<run>.yaml --workers 32 \

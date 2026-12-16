@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for `training.data.packing`: the pool (refill target, first-fit from the front, oversized documents, state)
 and `pack_samples` (layout, per-document equality with the padded path, label masking, the tail).

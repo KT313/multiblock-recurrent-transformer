@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """HFLM generation with token EOS and only task-requested textual stops.
 
 Use the harness's collation, option normalization, forward and postprocessing APIs.

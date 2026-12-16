@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Truncate document text at a token boundary so the stored text has at most max_tokens tokens.
 

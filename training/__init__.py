@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Training: `train.py` (CLI), `cli/` (console, interruption and command-result handling), `run.py` (training pipelines), `execution/` (setup, lifecycle and artifact helpers), `step.py` (one optimizer step), `steps/` (microbatch streams, state and numerical helpers),
 `evaluation.py`, `checkpoint.py`, `logger.py` (wandb, `RunLogger`, `TrainingReport`), `settings.py`,

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 A saved tokenizer directory (`tokenizer.json` + `tokenizer_config.json`, what `save_pretrained` writes) loaded
 through the `tokenizers` library alone.

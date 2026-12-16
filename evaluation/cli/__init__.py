@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Supporting operations for the checkpoint evaluation command."""
 
 from evaluation.cli.arguments import parse_arguments, parse_recurrences

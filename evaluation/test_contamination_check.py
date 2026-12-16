@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """The contamination check on hand-written shards and docs: no Hub, no checkpoint, no shipped config."""
 
 from pathlib import Path

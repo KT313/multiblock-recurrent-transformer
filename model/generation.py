@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Ephemeral inference state: independent per-token/core latents and per-occurrence rotated K/V.
 
 No state is registered on the model or serialized in a checkpoint. A session belongs to one model revision,

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Immediately run the training config's benchmarks using a saved checkpoint, on one GPU or under torchrun.
 
     uv run python evaluation/benchmark_checkpoint.py --config config/my_run.yaml

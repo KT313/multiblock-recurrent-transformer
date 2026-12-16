@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tokenizing download batches in separate processes: the Rust tokenizer's own thread pool stops scaling long before
 a big machine is busy.

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Read-only readiness of managed tokenizer folders, without importing a tokenizer at planning time."""
 
 from __future__ import annotations

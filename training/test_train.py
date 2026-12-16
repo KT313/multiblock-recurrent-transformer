@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the training CLI (`training/train.py`): argv parsing, the exit codes 0 / 1 / 130 with a monkeypatched
 `train`, the stop request set by the first Ctrl-C / SIGTERM (the second aborting), console logging, and the tiny run

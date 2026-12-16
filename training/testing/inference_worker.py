@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Bounded torchrun qualification of the production distributed inference paths."""
 import json
 import sys

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Ordered dataset admission, independent of storage and source preprocessing.
 
 Only eligible source-local survivors enter this component. The caller owns the dataset

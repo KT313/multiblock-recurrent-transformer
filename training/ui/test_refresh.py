@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Deterministic training redraw tests: count actual terminal writes without sleeping."""
 
 from __future__ import annotations

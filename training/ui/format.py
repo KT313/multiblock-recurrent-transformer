@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Formatting for the dashboard and its fallback lines, the readers of the step dict, and the panel-height fit.
 """

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Tests for the enabling rule on a real pseudo-terminal: what rich refuses to draw on stays disabled too.
 """

@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Versioned chat tokens, assistant masks, and complete-exchange fitting shared by preparation and training."""
 from __future__ import annotations
 

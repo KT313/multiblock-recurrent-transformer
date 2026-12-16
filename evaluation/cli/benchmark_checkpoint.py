@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Resolve a training config and checkpoint for immediate scheduled-style benchmarking."""
 
 from dataclasses import dataclass

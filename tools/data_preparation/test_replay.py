@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """Replay safety, fresh inputs, grouped buffering and durable output parity."""
 
 import json

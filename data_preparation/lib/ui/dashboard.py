@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Terminal dashboard for the preparation stages: one live layout (header, a downloads panel, a builds
 panel, the log panel, a footer) and nothing else on the terminal while it is up.

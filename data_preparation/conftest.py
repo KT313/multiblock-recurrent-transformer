@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Area fixtures for data_preparation: keep the `datasets` cache out of the user's home and offline; builders for
 small dataset configs over `synthetic` / `local` sources used by the stage and planner tests.

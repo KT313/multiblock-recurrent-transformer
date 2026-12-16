@@ -1,4 +1,4 @@
-# (c) 2025-2026 Tobias Kerner. Apache-2.0.
+# Licensed under the Apache License 2.0.
 """
 Reading, filtering, hashing and writing the raw shards of a per-raw-shard pretrain build in worker processes.
 
