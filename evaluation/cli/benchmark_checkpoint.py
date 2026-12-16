@@ -38,6 +38,7 @@ class BenchmarkOptions:
     output_dir: str | None = None
     tokenizer_dir: str | None = None
     samples: str | None = None
+    log_samples: bool = False
 
 
 def parse_benchmark_settings(argv: list[str] | None = None) -> tuple[Settings, BenchmarkOptions]:
@@ -50,9 +51,12 @@ def parse_benchmark_settings(argv: list[str] | None = None) -> tuple[Settings, B
     parser.add_argument("--samples", type=str, default=None,
                         help="JSON sample selection (for example a contamination check's clean_samples.json): only "
                              "these examples per leaf task; every task of the run must be listed")
+    parser.add_argument("--log_samples", action="store_true",
+                        help="also write every example's score and model response, one JSON-lines file per recurrence "
+                             "setting next to the result file (for paired comparisons of two runs)")
     namespace = parser.parse_args(argv)
     namespace.pop("config", None)
-    options = BenchmarkOptions(**{name: namespace.pop(name) for name in ("checkpoint", "output_dir", "tokenizer_dir", "samples")})
+    options = BenchmarkOptions(**{name: namespace.pop(name) for name in ("checkpoint", "output_dir", "tokenizer_dir", "samples", "log_samples")})
     settings = Settings(**parser.instantiate(namespace).as_dict())
     if not settings.benchmark_tasks:
         raise ValueError("benchmark_tasks must contain at least one task for an immediate benchmark check")
@@ -164,6 +168,7 @@ def run_benchmark_check_on_backend(
     result = evaluate_configured_benchmarks(
         backend, model, tokenizer, settings, out_path=output, step=step,
         stop=StopController(backend, should_stop), on_fatal_error=on_fatal_error, samples=samples,
+        log_samples=options.log_samples,
     )
     if backend.is_main:
         if result.completed:

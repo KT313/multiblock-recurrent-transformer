@@ -100,6 +100,36 @@ def test_cli_runs_real_offline_benchmarks(
     assert not (checkpoint.parent.parent / "samples").exists()
 
 
+def test_cli_logs_samples_of_real_offline_benchmarks(
+    benchmark_run: tuple[Path, Path], tmp_path: Path, monkeypatch: pytest.MonkeyPatch,
+) -> None:
+    from lm_eval.tasks import TaskManager
+
+    config, _ = benchmark_run
+    load_tasks = TaskManager.load
+    def load_offline(manager: Any, specs: Any) -> Any:
+        return load_tasks(manager, [build_offline_task(name.removeprefix("offline_"), 3) for name in specs])
+    monkeypatch.setattr(TaskManager, "load", load_offline)
+    monkeypatch.setattr(torch.cuda, "is_available", lambda: False)
+    settings, options = parse_benchmark_settings(["--config", str(config), "--log_samples"])
+    assert options.log_samples and settings.benchmark_limit == 1
+    output = tmp_path / "logged"
+    assert main(["--config", str(config), "--benchmark_limit", "3", "--log_samples", "--output_dir", str(output)]) == 0
+
+    saved = json.loads((output / "step-00000003.json").read_text())
+    assert saved["sample_logs"] == {"1-1": "step-00000003-samples-1-1.jsonl", "2-2": "step-00000003-samples-2-2.jsonl"}
+    for label, file_name in saved["sample_logs"].items():
+        records = [json.loads(line) for line in (output / file_name).read_text().splitlines()]
+        by_task = {task: [record for record in records if record["task"] == task] for task in saved["tasks"]}
+        assert {task: sorted(record["doc_id"] for record in task_records) for task, task_records in by_task.items()} == {
+            "offline_multiple_choice": [0, 1, 2], "offline_generate_until": [0, 1, 2]}
+        # the logged per-example values average to the published score
+        logged_accuracy = sum(record["metrics"]["acc"] for record in by_task["offline_multiple_choice"]) / 3
+        assert logged_accuracy == pytest.approx(saved["results"][label]["offline_multiple_choice"]["acc,none"])
+        assert all(isinstance(record["responses"][0][0], str) for record in by_task["offline_generate_until"])
+        assert all("doc" not in record and "arguments" not in record and record["prompt_hash"] for record in records)
+
+
 def test_stop_and_missing_checkpoint(benchmark_run: tuple[Path, Path], monkeypatch: pytest.MonkeyPatch) -> None:
     from evaluation.cli.benchmark_checkpoint import run_checkpoint_benchmark_check
 

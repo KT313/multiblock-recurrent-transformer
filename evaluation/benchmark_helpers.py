@@ -5,6 +5,12 @@ A sample selection (`BenchmarkSamples`, read by `load_benchmark_samples`) restri
 lm-eval leaf task, by position in the task's evaluation documents, the numbering `evaluation/contamination_check.py`
 writes its `clean_samples.json` in. Every leaf task of the run must be listed (`check_samples_cover`), so no task
 silently falls back to its full test set, and the result record names the file, its digest and the counts.
+
+Per-example logs are off by default, because the scheduled runs never read them. With `log_samples`, the harness
+keeps every example, `collect_sample_records` reduces each to what a paired comparison of two runs needs (task,
+document index, filter, metric values, model response, hashes of the document and the prompt), and
+`save_benchmark_sample_logs` writes one JSON-lines file per recurrence setting next to the result file
+(`step-XXXXXXXX-samples-<recurrence label>.jsonl`). The result record lists these files under `sample_logs`.
 """
 
 from __future__ import annotations
@@ -157,19 +163,22 @@ def build_benchmark_harness(
 
 def run_benchmark_harness(
     lm_eval: Any, language_model: Any, tasks: Sequence[str], limit: int | None, num_fewshot: int,
-    apply_chat_template: bool = False, samples: BenchmarkSamples | None = None,
+    apply_chat_template: bool = False, samples: BenchmarkSamples | None = None, log_samples: bool = False,
 ) -> dict[str, Any]:
     """Use the caller's post-construction Torch seed and preserve the harness's other seed defaults.
 
     Reseeding immediately before this call matches simple_evaluate's former Torch seeding point: its preceding
     argument checks, Python/NumPy seeds and logging consume no Torch randomness. None opts out of the harness's
     all-device Torch seeding, including its pending lazy CUDA side effects.
+
+    `log_samples` makes the harness return every example under `results["samples"]` (see `collect_sample_records`).
+    It is off by default: the logs are held in memory for the whole run and the scheduled runs never read them.
     """
     if samples is not None and limit is not None:
         raise ValueError("a sample selection and benchmark_limit cannot be combined")
     with use_serial_bootstrap():
-        results: dict[str, Any] = lm_eval.simple_evaluate(  # per-sample logs would be retained in memory but never read
-            model=language_model, tasks=list(tasks), limit=limit, log_samples=False,
+        results: dict[str, Any] = lm_eval.simple_evaluate(
+            model=language_model, tasks=list(tasks), limit=limit, log_samples=log_samples,
             num_fewshot=None if num_fewshot == TASK_DEFAULT_FEWSHOT else num_fewshot,
             random_seed=HARNESS_RANDOM_SEED, numpy_random_seed=HARNESS_NUMPY_SEED,
             torch_random_seed=None, fewshot_random_seed=HARNESS_FEWSHOT_SEED, bootstrap_iters=BOOTSTRAP_ITERS,
@@ -179,7 +188,63 @@ def run_benchmark_harness(
             **({"apply_chat_template": True} if apply_chat_template else {}),
         )
     check_benchmark_results(results)
+    if log_samples and not results.get("samples"):
+        raise ValueError("benchmark evaluator returned no per-example logs although log_samples was requested")
     return results
+
+
+def collect_sample_records(results: Mapping[str, Any]) -> list[dict[str, Any]]:
+    """
+    One compact record per logged example and filter of a harness result that ran with `log_samples`.
+
+    lm-eval logs an example once per filter of its task (gsm8k: `strict-match` and `flexible-extract`), with the
+    metric values of that filter as top-level keys named in its `metrics` list. The record keeps the task, the
+    document index (`doc_id`, the position in the task's evaluation documents), the filter, the metric values, the
+    target, the raw and the filtered model responses and lm-eval's hashes of the document, the prompt and the
+    target. The document and the prompt text themselves are left out: the hashes identify them, and two runs of
+    the same task can be paired by `doc_id` and checked by `doc_hash` and `prompt_hash`.
+    """
+
+    sample_records: list[dict[str, Any]] = []
+    for task_name, logged_examples in results.get("samples", {}).items():
+        for logged_example in logged_examples:
+            metric_names = list(logged_example.get("metrics", []))
+            sample_records.append({
+                "task": task_name,
+                "doc_id": logged_example["doc_id"],
+                "filter": logged_example.get("filter"),
+                "metrics": {metric_name: logged_example[metric_name] for metric_name in metric_names},
+                "target": logged_example.get("target"),
+                "responses": logged_example.get("resps"),
+                "filtered_responses": logged_example.get("filtered_resps"),
+                "doc_hash": logged_example.get("doc_hash"),
+                "prompt_hash": logged_example.get("prompt_hash"),
+                "target_hash": logged_example.get("target_hash"),
+            })
+    return sample_records
+
+
+def get_sample_log_path(out_path: Path, label: str) -> Path:
+    """The per-example log of one recurrence setting, next to the result file `out_path`."""
+
+    return out_path.with_name(f"{out_path.stem}-samples-{label}.jsonl")
+
+
+def save_benchmark_sample_logs(out_path: Path, sample_records_by_label: Mapping[str, Sequence[Mapping[str, Any]]]) -> dict[str, str]:
+    """
+    Write one JSON-lines file per recurrence label (one line per example and filter) and return the file name per
+    label, for the result record. Called before the result file is written, so a result file that lists sample
+    logs never exists without them.
+    """
+
+    file_names: dict[str, str] = {}
+    for label, sample_records in sample_records_by_label.items():
+        sample_log_path = get_sample_log_path(out_path, label)
+        with open_atomic_output(sample_log_path) as file:
+            for sample_record in sample_records:
+                file.write(json.dumps(sample_record, default=str) + "\n")
+        file_names[label] = sample_log_path.name
+    return file_names
 
 
 def save_benchmark_results(
@@ -187,6 +252,7 @@ def save_benchmark_results(
     recurrences: Sequence[Recurrence], metrics: dict[str, float], raw_results: dict[str, Any],
     versions: dict[str, Any], n_shot: dict[str, Any], execution_settings: dict[str, Any],
     custom_kernels: bool, execution_policy: ExecutionPolicy | None, samples: BenchmarkSamples | None = None,
+    sample_logs: Mapping[str, str] | None = None,
 ) -> None:
     record: dict[str, Any] = {
         "step": step,
@@ -214,6 +280,8 @@ def save_benchmark_results(
         record["execution_precision"] = execution_policy.precision
     if samples is not None:
         record["samples"] = samples.record()
+    if sample_logs is not None:
+        record["sample_logs"] = dict(sample_logs)  # recurrence label -> file name next to this file
     out_path.parent.mkdir(parents=True, exist_ok=True)
     with open_atomic_output(out_path) as file:
         file.write(json.dumps(record, indent=2, default=str) + "\n")

@@ -413,3 +413,55 @@ def test_sample_selection_reaches_the_harness_and_the_record(tmp_path: Path) -> 
     )
     record = json.loads(path.read_text(encoding="utf-8"))["samples"]
     assert record["counts"] == {"arc_easy": 2} and record["digest"] == selection.digest
+
+
+def test_sample_logs_reach_the_harness_and_the_files(tmp_path: Path) -> None:
+    from evaluation.benchmark_helpers import (
+        collect_sample_records, get_sample_log_path, run_benchmark_harness, save_benchmark_results, save_benchmark_sample_logs,
+    )
+
+    def log_example(doc_id: int, filter_name: str, exact_match: float) -> dict[str, Any]:
+        return {"doc_id": doc_id, "doc": {"question": "long text"}, "target": "4", "arguments": [("long prompt", {})],
+                "resps": [["#### 4"]], "filtered_resps": ["4"], "filter": filter_name, "metrics": ["exact_match"],
+                "doc_hash": "d", "prompt_hash": "p", "target_hash": "t", "exact_match": exact_match}
+
+    logged = {"gsm8k": [log_example(0, "strict-match", 1.0), log_example(1, "strict-match", 0.0),
+                        log_example(0, "flexible-extract", 1.0), log_example(1, "flexible-extract", 1.0)]}
+    requested_log_samples: list[bool] = []
+
+    def simple_evaluate(**kwargs: Any) -> dict[str, Any]:
+        requested_log_samples.append(kwargs["log_samples"])
+        return {"results": RESULTS, **({"samples": logged} if kwargs["log_samples"] else {})}
+
+    harness = types.SimpleNamespace(simple_evaluate=simple_evaluate)
+    assert "samples" not in run_benchmark_harness(harness, object(), ["gsm8k"], None, -1)  # off by default
+    results = run_benchmark_harness(harness, object(), ["gsm8k"], None, -1, log_samples=True)
+    assert requested_log_samples == [False, True]
+    # a harness that returns no logs although they were requested is an error, not an empty file
+    with pytest.raises(ValueError, match="no per-example logs"):
+        run_benchmark_harness(types.SimpleNamespace(simple_evaluate=lambda **kwargs: {"results": RESULTS}), object(),
+                              ["gsm8k"], None, -1, log_samples=True)
+
+    sample_records = collect_sample_records(results)
+    assert [(record["doc_id"], record["filter"], record["metrics"]) for record in sample_records] == [
+        (0, "strict-match", {"exact_match": 1.0}), (1, "strict-match", {"exact_match": 0.0}),
+        (0, "flexible-extract", {"exact_match": 1.0}), (1, "flexible-extract", {"exact_match": 1.0})]
+    assert sample_records[0] == {
+        "task": "gsm8k", "doc_id": 0, "filter": "strict-match", "metrics": {"exact_match": 1.0}, "target": "4",
+        "responses": [["#### 4"]], "filtered_responses": ["4"], "doc_hash": "d", "prompt_hash": "p", "target_hash": "t"}
+    assert collect_sample_records({"results": RESULTS}) == []  # the document and the prompt text are never kept
+
+    result_path = tmp_path / "step-00000001.json"
+    sample_logs = save_benchmark_sample_logs(result_path, {"8-8-8": sample_records, "8": sample_records[:2]})
+    assert sample_logs == {"8-8-8": "step-00000001-samples-8-8-8.jsonl", "8": "step-00000001-samples-8.jsonl"}
+    assert get_sample_log_path(result_path, "8").name == sample_logs["8"]
+    written = [json.loads(line) for line in (tmp_path / sample_logs["8-8-8"]).read_text(encoding="utf-8").splitlines()]
+    assert written == sample_records and len((tmp_path / sample_logs["8"]).read_text().splitlines()) == 2
+    assert not list(tmp_path.glob("step-*.json"))  # the logs do not look like a result file
+
+    save_benchmark_results(
+        result_path, step=1, tasks=["gsm8k"], num_fewshot=-1, limit=None, seed=0, recurrences=[[8, 8, 8], [8]], metrics={},
+        raw_results={}, versions={}, n_shot={}, execution_settings={}, custom_kernels=False, execution_policy=None,
+        sample_logs=sample_logs,
+    )
+    assert json.loads(result_path.read_text(encoding="utf-8"))["sample_logs"] == sample_logs

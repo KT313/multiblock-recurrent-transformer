@@ -7,6 +7,7 @@
 The config selects the backend. All normal training config overrides are accepted, including --benchmark_limit.
 Defaults to the newest regular checkpoint, even if resume is false or resume_checkpoint_path selects an older one.
 Use --checkpoint for an explicit file. Results go to a new <run>/benchmark_checks/step-XXXXXXXX-*/ directory.
+--log_samples also writes every example's score and model response there (step-XXXXXXXX-samples-<recurrences>.jsonl).
 """
 
 from __future__ import annotations
